@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ピッチマッチ2025 仮登録フォーム</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -563,6 +564,9 @@
     </div>
 
     <script>
+        // EmailJS初期化（以前のものと同じ設定を使用）
+        emailjs.init("aTvoZagCwtwRUj_ti");
+
         // チェックボックスの視覚的フィードバック
         document.querySelectorAll('.checkbox-item input[type="checkbox"]').forEach(checkbox => {
             checkbox.addEventListener('change', function() {
@@ -597,6 +601,69 @@
                 }
             });
         });
+
+        // 現在の状況の日本語変換
+        function getStatusLabel(status) {
+            const statusMap = {
+                'university': '大学生',
+                'graduate': '大学院生',
+                'college': '短大生',
+                'vocational': '専門学校生',
+                'kosen': '高専生',
+                'second_new_grad': '第二新卒（企業経験3年以内）',
+                'ui_turner': 'UIJターン希望者',
+                'athlete': '地域のスポーツ選手',
+                'creator': 'クリエイター・研究者',
+                'other': 'その他'
+            };
+            return statusMap[status] || status;
+        }
+
+        // メール送信機能
+        async function sendEmails(formData) {
+            try {
+                // 興味のある分野をテキストに変換
+                const interests = Array.from(document.querySelectorAll('input[name="interests"]:checked'))
+                    .map(cb => cb.nextElementSibling.textContent);
+
+                // 管理者向けメール
+                const adminEmailData = {
+                    name: formData.name,
+                    email: formData.email,
+                    status: getStatusLabel(formData.status),
+                    interests: interests.join(', ') || '未選択',
+                    motivation: formData.motivation || '未入力',
+                    registration_type: '仮登録',
+                    timestamp: new Date().toLocaleString('ja-JP')
+                };
+
+                await emailjs.send(
+                    "service_965a3ls",
+                    "pitchmat_admin_notificat",
+                    adminEmailData
+                );
+
+                // 登録者向けメール
+                const userEmailData = {
+                    name: formData.name,
+                    email: formData.email,
+                    status: getStatusLabel(formData.status),
+                    interests: interests.join(', ') || '未選択',
+                    next_steps: '選択された分野の求人票を24時間以内にメールでお送りします。その後、Googleフォームでの本登録へお進みください。'
+                };
+
+                await emailjs.send(
+                    "service_965a3ls",
+                    "pitchmat_user_confirmati",
+                    userEmailData
+                );
+
+                return true;
+            } catch (error) {
+                console.error('メール送信エラー:', error);
+                return false;
+            }
+        }
 
         // フォームバリデーション
         function validateForm() {
@@ -644,7 +711,7 @@
         }
 
         // フォーム送信処理
-        document.getElementById('preRegistrationForm').addEventListener('submit', function(e) {
+        document.getElementById('preRegistrationForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
             if (!validateForm()) {
@@ -652,31 +719,36 @@
                 return;
             }
             
-            // 送信処理をシミュレート
+            // 送信処理
             const submitBtn = document.getElementById('submitBtn');
             submitBtn.disabled = true;
             submitBtn.textContent = '送信中...';
             
-            // 選択された興味分野を取得
-            const selectedInterests = Array.from(document.querySelectorAll('input[name="interests"]:checked'))
-                .map(cb => cb.value);
-            
-            setTimeout(() => {
-                document.getElementById('preRegistrationForm').style.display = 'none';
-                document.getElementById('successMessage').style.display = 'block';
+            try {
+                // フォームデータ収集
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
                 
-                // 実際の実装では、ここでサーバーにデータを送信
-                console.log('仮登録データ:', {
-                    name: document.getElementById('name').value,
-                    email: document.getElementById('email').value,
-                    status: document.getElementById('status').value,
-                    interests: selectedInterests,
-                    motivation: document.getElementById('motivation').value
-                });
+                // メール送信
+                const emailSent = await sendEmails(data);
                 
-                // ページトップにスクロール
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }, 2000);
+                if (emailSent) {
+                    document.getElementById('preRegistrationForm').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+                    
+                    // ページトップにスクロール
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    throw new Error('メール送信に失敗しました');
+                }
+                
+            } catch (error) {
+                console.error('送信エラー:', error);
+                alert('送信に失敗しました。お手数ですが、もう一度お試しください。エラーが続く場合は、直接 miraigoto34@gmail.com にお問い合わせください。');
+                
+                submitBtn.disabled = false;
+                submitBtn.textContent = '📬 仮登録して求人票を受け取る';
+            }
         });
 
         // リアルタイムバリデーション
