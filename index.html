@@ -473,6 +473,18 @@
             </div>
 
             <div class="form-group">
+                <label for="age">年齢 <span class="required">*</span></label>
+                <input type="number" id="age" name="age" required min="15" max="35" placeholder="例：22">
+                <div class="validation-error">年齢を入力してください。</div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">現住所 <span class="required">*</span></label>
+                <input type="text" id="address" name="address" required placeholder="例：広島県福山市、東京都渋谷区など（市区町村まで）">
+                <div class="validation-error">現住所を入力してください。</div>
+            </div>
+
+            <div class="form-group">
                 <label for="status">現在の状況 <span class="required">*</span></label>
                 <select id="status" name="status" required>
                     <option value="">選択してください</option>
@@ -629,6 +641,8 @@
                 // 管理者向けメール
                 const adminEmailData = {
                     name: formData.name,
+                    age: formData.age,
+                    address: formData.address,
                     email: formData.email,
                     status: getStatusLabel(formData.status),
                     interests: interests.join(', ') || '未選択',
@@ -646,6 +660,8 @@
                 // 登録者向けメール
                 const userEmailData = {
                     name: formData.name,
+                    age: formData.age,
+                    address: formData.address,
                     email: formData.email,
                     status: getStatusLabel(formData.status),
                     interests: interests.join(', ') || '未選択',
@@ -667,7 +683,7 @@
 
         // フォームバリデーション
         function validateForm() {
-            const requiredFields = ['name', 'email', 'status'];
+            const requiredFields = ['name', 'email', 'age', 'address', 'status'];
             let isValid = true;
             
             // 必須フィールドのチェック
