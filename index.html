@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ピッチマッチ2025 適性診断テスト</title>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <title>ピッチマッチ2025 仮登録フォーム</title>
     <style>
         * {
             margin: 0;
@@ -13,194 +12,199 @@
         }
 
         body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
+            font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
             padding: 20px;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 40px;
             color: white;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .header h1 {
-            font-size: 2.5rem;
+            font-size: 3em;
             margin-bottom: 10px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
         .header .subtitle {
-            font-size: 1.2rem;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .header .tagline {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .pre-registration-banner {
+            background: linear-gradient(45deg, #00b894, #00a085);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .pre-registration-banner h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .pre-registration-banner p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 0 -30px 25px -30px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .event-info {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .event-info h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .event-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .detail-item {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .detail-item strong {
+            color: #667eea;
+            display: block;
             margin-bottom: 5px;
         }
 
-        .header .catchphrase {
-            font-size: 1.1rem;
-            font-style: italic;
-            opacity: 0.9;
-        }
-
-        .description {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .test-container {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            margin-bottom: 30px;
-        }
-
-        .question {
-            margin-bottom: 30px;
-            display: none;
-        }
-
-        .question.active {
-            display: block;
-        }
-
-        .question h3 {
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            color: #333;
-        }
-
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .option {
-            padding: 15px 20px;
-            border: 2px solid #e0e0e0;
+        .benefits {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
             border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: #fafafa;
-        }
-
-        .option:hover {
-            border-color: #667eea;
-            background: #f0f4ff;
-        }
-
-        .option.selected {
-            border-color: #667eea;
-            background: #667eea;
-            color: white;
-        }
-
-        .progress {
-            background: #e0e0e0;
-            border-radius: 10px;
-            height: 10px;
-            margin-bottom: 20px;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            height: 100%;
-            width: 0%;
-            transition: width 0.5s ease;
-        }
-
-        .progress-text {
-            text-align: center;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        .navigation {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 30px;
-        }
-
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: bold;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary {
-            background: #667eea;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #5a6fd8;
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: #ccc;
-            color: #666;
-        }
-
-        .btn-secondary:hover {
-            background: #bbb;
-        }
-
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .result {
-            display: none;
-            text-align: center;
-        }
-
-        .result.show {
-            display: block;
-        }
-
-        .result-type {
-            font-size: 2rem;
-            color: #667eea;
-            margin-bottom: 20px;
-        }
-
-        .result-description {
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-
-        .company-matches {
-            background: #f8f9fa;
             padding: 20px;
-            border-radius: 10px;
             margin: 20px 0;
-            text-align: left;
         }
 
-        .form-section {
-            background: #f8f9fa;
-            padding: 30px;
+        .benefits h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .benefit-item .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .companies-preview {
+            background: linear-gradient(135deg, #81ecec 0%, #74b9ff 100%);
             border-radius: 10px;
-            margin-top: 30px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .company-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 0.9em;
         }
 
         .form-group {
@@ -209,20 +213,26 @@
 
         .form-group label {
             display: block;
-            margin-bottom: 8px;
             font-weight: bold;
-            color: #333;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .required {
+            color: #e74c3c;
         }
 
         .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
+            padding: 12px 15px;
+            border: 2px solid #e0e6ed;
             border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.3s ease;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
         }
 
         .form-group input:focus,
@@ -230,43 +240,109 @@
         .form-group textarea:focus {
             outline: none;
             border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
 
         .checkbox-group {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
+            margin-top: 10px;
         }
 
         .checkbox-item {
             display: flex;
             align-items: center;
-            padding: 8px 12px;
-            background: white;
-            border: 2px solid #e0e0e0;
+            background: #f8f9fa;
+            padding: 10px 15px;
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 0.95em;
         }
 
         .checkbox-item:hover {
-            border-color: #667eea;
-            background: #f0f4ff;
+            background: #e3f2fd;
+            border-color: #2196f3;
         }
 
         .checkbox-item input[type="checkbox"] {
-            margin-right: 8px;
             width: auto;
+            margin-right: 8px;
         }
 
         .checkbox-item.selected {
-            border-color: #667eea;
-            background: #667eea;
+            background: #e8f5e8;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            border-radius: 15px;
             color: white;
         }
 
-        .required {
+        .submit-btn {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 184, 148, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .validation-error {
             color: #e74c3c;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error select {
+            border-color: #e74c3c;
         }
 
         @media (max-width: 768px) {
@@ -275,11 +351,29 @@
             }
             
             .header h1 {
-                font-size: 2rem;
+                font-size: 2.2em;
             }
             
-            .test-container {
+            .header .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .card {
                 padding: 20px;
+            }
+            
+            .section-title {
+                margin: 0 -20px 20px -20px;
+            }
+            
+            .event-details,
+            .benefits-grid,
+            .companies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                flex-direction: column;
             }
         }
     </style>
@@ -289,589 +383,316 @@
         <div class="header">
             <h1>ピッチマッチ2025</h1>
             <div class="subtitle">～あなたらしさを、武器にする～</div>
-            <div class="catchphrase">「才能に、型なんてない。君だけの輝きを、企業へ。」</div>
+            <div class="tagline">「才能に、型なんてない。君だけの輝きを、企業へ。」</div>
         </div>
 
-        <div class="description">
-            <h2>適性診断テスト</h2>
-            <p>あなたの個性と強みを分析し、最適な企業とPR方法をご提案します。<br>
-            10問の質問に答えて、あなたにぴったりの5分間PR方法を見つけましょう！</p>
+        <div class="pre-registration-banner">
+            <h2>🎯 まずは気軽に仮登録！</h2>
+            <p>興味のある分野の求人票をお送りします。その後、本登録へお進みください。</p>
         </div>
 
-        <div class="test-container">
-            <div class="progress">
-                <div class="progress-bar" id="progressBar"></div>
-            </div>
-            <div class="progress-text" id="progressText">質問 1 / 10</div>
-
-            <!-- 質問1 -->
-            <div class="question active" data-question="1">
-                <h3>Q1. あなたの現在の状況は？</h3>
-                <div class="options">
-                    <div class="option" data-value="1">2026年卒業予定の学生</div>
-                    <div class="option" data-value="2">第二新卒（卒業後3年以内）</div>
-                    <div class="option" data-value="3">UIJターンを検討中</div>
-                    <div class="option" data-value="4">現在働いているが転職を検討</div>
-                    <div class="option" data-value="2">アスリート（現役・引退後のキャリアを検討）</div>
+        <div class="card">
+            <div class="section-title">📅 開催概要</div>
+            <div class="event-info">
+                <h3>革新的な採用マッチングイベント</h3>
+                <div class="event-details">
+                    <div class="detail-item">
+                        <strong>📅 開催日時</strong>
+                        2025年11月14日（金）<br>11:00〜17:00
+                    </div>
+                    <div class="detail-item">
+                        <strong>📍 会場</strong>
+                        福山市役所 大会議室<br>（広島県福山市）
+                    </div>
+                    <div class="detail-item">
+                        <strong>👥 参加企業</strong>
+                        福山市内の魅力的な企業8社
+                    </div>
+                    <div class="detail-item">
+                        <strong>🎯 参加者</strong>
+                        厳選された10名限定
+                    </div>
                 </div>
             </div>
 
-            <!-- 質問2 -->
-            <div class="question" data-question="2">
-                <h3>Q2. 人前で話すことについてどう感じますか？</h3>
-                <div class="options">
-                    <div class="option" data-value="4">得意で積極的に話したい</div>
-                    <div class="option" data-value="3">準備すればできる</div>
-                    <div class="option" data-value="2">やや苦手だが頑張りたい</div>
-                    <div class="option" data-value="1">とても苦手で避けたい</div>
+            <div class="benefits">
+                <h3>✨ 仮登録のメリット</h3>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <span class="icon">📋</span>
+                        <strong>求人票をお送り</strong><br>
+                        興味のある分野の詳細な求人情報
+                    </div>
+                    <div class="benefit-item">
+                        <span class="icon">💡</span>
+                        <strong>企業情報の先行公開</strong><br>
+                        参加企業の魅力を詳しくご紹介
+                    </div>
+                    <div class="benefit-item">
+                        <span class="icon">🎪</span>
+                        <strong>本登録のご案内</strong><br>
+                        Googleフォームでの本登録情報
+                    </div>
+                    <div class="benefit-item">
+                        <span class="icon">🚀</span>
+                        <strong>準備サポート</strong><br>
+                        プレゼン準備のアドバイス情報
+                    </div>
                 </div>
             </div>
 
-            <!-- 質問3 -->
-            <div class="question" data-question="3">
-                <h3>Q3. これまでに一番力を入れて取り組んだことは？</h3>
-                <div class="options">
-                    <div class="option" data-value="3">スポーツ・部活動</div>
-                    <div class="option" data-value="2">学術研究・勉強</div>
-                    <div class="option" data-value="4">創作活動・ものづくり</div>
-                    <div class="option" data-value="3">アルバイト・インターン</div>
-                </div>
-            </div>
-
-            <!-- 質問4 -->
-            <div class="question" data-question="4">
-                <h3>Q4. あなたの強みを表すキーワードは？</h3>
-                <div class="options">
-                    <div class="option" data-value="4">コミュニケーション力・明るさ</div>
-                    <div class="option" data-value="2">継続力・忍耐力</div>
-                    <div class="option" data-value="3">創造力・発想力</div>
-                    <div class="option" data-value="2">分析力・論理的思考</div>
-                </div>
-            </div>
-
-            <!-- 質問5 -->
-            <div class="question" data-question="5">
-                <h3>Q5. 働く上で最も重視したいことは？</h3>
-                <div class="options">
-                    <div class="option" data-value="3">チームワークを大切にする環境</div>
-                    <div class="option" data-value="2">個人の成長・スキルアップ</div>
-                    <div class="option" data-value="3">地域貢献・社会への影響</div>
-                    <div class="option" data-value="2">安定した雇用・待遇</div>
-                </div>
-            </div>
-
-            <!-- 質問6 -->
-            <div class="question" data-question="6">
-                <h3>Q6. 最も興味のある業界・職種は？</h3>
-                <div class="options">
-                    <div class="option" data-value="3">繊維・テキスタイル関連</div>
-                    <div class="option" data-value="3">まちづくり・都市デザイン</div>
-                    <div class="option" data-value="4">イベント・企画関連</div>
-                    <div class="option" data-value="3">スポーツ・エンターテイメント</div>
-                    <div class="option" data-value="2">不動産・建築関連</div>
-                    <div class="option" data-value="3">教育・若者支援</div>
-                    <div class="option" data-value="2">特に決まっていない・幅広く見たい</div>
-                </div>
-            </div>
-
-            <!-- 質問7 -->
-            <div class="question" data-question="7">
-                <h3>Q7. 5分間のPRで最も使ってみたい方法は？</h3>
-                <div class="options">
-                    <div class="option" data-value="4">プレゼンテーション（スライド等使用）</div>
-                    <div class="option" data-value="2">実際の作品・制作物での説明</div>
-                    <div class="option" data-value="3">楽器演奏・歌・パフォーマンス</div>
-                    <div class="option" data-value="1">静かに想いを語る</div>
-                </div>
-            </div>
-
-            <!-- 質問8 -->
-            <div class="question" data-question="8">
-                <h3>Q8. 福山での働き方への関心度は？</h3>
-                <div class="options">
-                    <div class="option" data-value="4">福山への愛着が強く、ぜひ福山で働きたい</div>
-                    <div class="option" data-value="3">福山に興味があり、可能性を探りたい</div>
-                    <div class="option" data-value="2">条件が合えば福山でも良い</div>
-                    <div class="option" data-value="1">特に場所にこだわりはない</div>
-                </div>
-            </div>
-
-            <!-- 質問9 -->
-            <div class="question" data-question="9">
-                <h3>Q9. 新しいことへの挑戦について最も当てはまるのは？</h3>
-                <div class="options">
-                    <div class="option" data-value="4">積極的に挑戦したい</div>
-                    <div class="option" data-value="3">興味があれば挑戦する</div>
-                    <div class="option" data-value="2">慎重に検討してから挑戦する</div>
-                    <div class="option" data-value="1">安定を重視したい</div>
-                </div>
-            </div>
-
-            <!-- 質問10 -->
-            <div class="question" data-question="10">
-                <h3>Q10. 企業選びで最も重要視することは？</h3>
-                <div class="options">
-                    <div class="option" data-value="3">企業の理念・文化への共感</div>
-                    <div class="option" data-value="3">仕事内容・やりがい</div>
-                    <div class="option" data-value="2">成長機会・キャリアパス</div>
-                    <div class="option" data-value="2">給与・福利厚生</div>
-                </div>
-            </div>
-
-            <div class="navigation">
-                <button class="btn btn-secondary" id="prevBtn" onclick="changeQuestion(-1)" style="display: none;">前へ</button>
-                <button class="btn btn-primary" id="nextBtn" onclick="changeQuestion(1)" disabled>次へ</button>
-            </div>
-
-            <!-- 結果表示 -->
-            <div class="result" id="result">
-                <div class="result-type" id="resultType"></div>
-                <div class="result-description" id="resultDescription"></div>
-                <div class="company-matches" id="companyMatches"></div>
-                
-                <!-- 仮登録フォーム -->
-                <div class="form-section">
-                    <h3>ピッチマッチ2025 仮登録フォーム</h3>
-                    <p style="margin-bottom: 20px;">診断結果をもとに、あなたに最適なピッチマッチ体験をご提案いたします。</p>
-                    
-                    <form id="registrationForm">
-                        <div class="form-group">
-                            <label for="name">お名前 <span class="required">*</span></label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="age">年齢 <span class="required">*</span></label>
-                            <input type="number" id="age" name="age" min="15" max="80" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="address">現住所（市まで） <span class="required">*</span></label>
-                            <input type="text" id="address" name="address" placeholder="例：広島県福山市" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="email">メールアドレス <span class="required">*</span></label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="status">現在の状況 <span class="required">*</span></label>
-                            <select id="status" name="status" required>
-                                <option value="">選択してください</option>
-                                <option value="student">2026年卒業予定の学生</option>
-                                <option value="second_graduate">第二新卒（卒業後3年以内）</option>
-                                <option value="uij_turn">UIJターン希望者</option>
-                                <option value="job_change">転職検討中</option>
-                                <option value="athlete">アスリート</option>
-                                <option value="other">その他</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group" id="schoolGroup">
-                            <label for="school">学校名（学生の方のみ）</label>
-                            <input type="text" id="school" name="school">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="phone">電話番号</label>
-                            <input type="tel" id="phone" name="phone">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label>診断結果で気になった企業タイプ（複数選択可）</label>
-                            <div class="checkbox-group" id="companyTypes">
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="typeA" name="companyTypes" value="A">
-                                    <label for="typeA">A社：スポーツ・エンターテイメント業界</label>
-                                </div>
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="typeB" name="companyTypes" value="B">
-                                    <label for="typeB">B社：繊維・テキスタイル業界</label>
-                                </div>
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="typeC" name="companyTypes" value="C">
-                                    <label for="typeC">C社：まちづくり・都市デザイン業界</label>
-                                </div>
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="typeD" name="companyTypes" value="D">
-                                    <label for="typeD">D社：イベント・企画業界</label>
-                                </div>
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="typeE" name="companyTypes" value="E">
-                                    <label for="typeE">E社：スポーツ・地域活動業界</label>
-                                </div>
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="typeF" name="companyTypes" value="F">
-                                    <label for="typeF">F社：不動産業界</label>
-                                </div>
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="typeG" name="companyTypes" value="G">
-                                    <label for="typeG">G社：教育・若者支援業界</label>
-                                </div>
-                                <div class="checkbox-item">
-                                    <input type="checkbox" id="typeH" name="companyTypes" value="H">
-                                    <label for="typeH">H社：建築・デザイン業界</label>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="consultMethod">希望する相談方法</label>
-                            <select id="consultMethod" name="consultMethod">
-                                <option value="">選択してください</option>
-                                <option value="online">オンライン相談</option>
-                                <option value="offline">対面相談</option>
-                                <option value="email">メール相談</option>
-                                <option value="any">どちらでも可</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="selfPR">自己PR・特技など</label>
-                            <textarea id="selfPR" name="selfPR" rows="4" placeholder="診断結果を参考に、あなたの強みや特技、ピッチマッチで伝えたいことなど、お気軽にお書きください"></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 15px;">
-                            診断結果をもとにピッチマッチ仮登録する
-                        </button>
-                    </form>
+            <div class="companies-preview">
+                <h3>🏢 参加企業（8社）</h3>
+                <div class="companies-grid">
+                    <div class="company-card">福山シティFC<br><small>スポーツ・エンターテイメント</small></div>
+                    <div class="company-card">篠原テキスタイル株式会社<br><small>繊維・テキスタイル</small></div>
+                    <div class="company-card">株式会社Groove Designs<br><small>都市デザイン・コンサルティング</small></div>
+                    <div class="company-card">株式会社アイデアル<br><small>イベント・企画・映像制作</small></div>
+                    <div class="company-card">びんご福山デニックス<br><small>スポーツ・地域活動</small></div>
+                    <div class="company-card">有限会社山陽不動産<br><small>不動産</small></div>
+                    <div class="company-card">一般社団法人スタイリィ<br><small>教育・若者支援</small></div>
+                    <div class="company-card">株式会社Salt Design<br><small>建築・デザイン</small></div>
                 </div>
             </div>
         </div>
+
+        <form id="preRegistrationForm" class="card">
+            <div class="section-title">📝 仮登録フォーム</div>
+
+            <div class="form-group">
+                <label for="name">お名前 <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required placeholder="山田 太郎">
+                <div class="validation-error">お名前を入力してください。</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">メールアドレス <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="example@email.com">
+                <div class="validation-error">正しいメールアドレスを入力してください。</div>
+            </div>
+
+            <div class="form-group">
+                <label for="status">現在の状況 <span class="required">*</span></label>
+                <select id="status" name="status" required>
+                    <option value="">選択してください</option>
+                    <option value="university">大学生</option>
+                    <option value="graduate">大学院生</option>
+                    <option value="college">短大生</option>
+                    <option value="vocational">専門学校生</option>
+                    <option value="kosen">高専生</option>
+                    <option value="second_new_grad">第二新卒（企業経験3年以内）</option>
+                    <option value="ui_turner">UIJターン希望者</option>
+                    <option value="athlete">地域のスポーツ選手</option>
+                    <option value="creator">クリエイター・研究者</option>
+                    <option value="other">その他</option>
+                </select>
+                <div class="validation-error">現在の状況を選択してください。</div>
+            </div>
+
+            <div class="form-group">
+                <label>興味のある業界・分野 <span class="required">*</span></label>
+                <p style="color: #666; font-size: 0.9em; margin-bottom: 10px;">
+                    複数選択可（最低1つは選択してください）
+                </p>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="sports" name="interests" value="スポーツ・エンターテイメント">
+                        <label for="sports">スポーツ・エンターテイメント</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="manufacturing" name="interests" value="製造業・ものづくり">
+                        <label for="manufacturing">製造業・ものづくり</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="design" name="interests" value="デザイン・コンサルティング">
+                        <label for="design">デザイン・コンサルティング</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="event" name="interests" value="イベント・企画・映像">
+                        <label for="event">イベント・企画・映像</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="real_estate" name="interests" value="不動産">
+                        <label for="real_estate">不動産</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="education" name="interests" value="教育・人材育成">
+                        <label for="education">教育・人材育成</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="construction" name="interests" value="建築・建設">
+                        <label for="construction">建築・建設</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="all_interested" name="interests" value="すべて興味がある">
+                        <label for="all_interested">すべて興味がある</label>
+                    </div>
+                </div>
+                <div class="validation-error">興味のある分野を最低1つ選択してください。</div>
+            </div>
+
+            <div class="form-group">
+                <label for="motivation">参加理由・期待すること</label>
+                <textarea id="motivation" name="motivation" placeholder="ピッチマッチに興味を持った理由や、このイベントに期待することを自由に書いてください。（任意）" rows="4"></textarea>
+            </div>
+
+            <div class="note">
+                <strong>📧 次のステップ</strong><br>
+                仮登録後、選択された分野の求人票と企業詳細情報をメールでお送りします。<br>
+                その後、Googleフォームでの本登録へお進みいただけます。<br>
+                ※仮登録は参加をお約束するものではありません。
+            </div>
+
+            <div class="submit-section">
+                <h3>🌟 気軽に仮登録してみませんか？</h3>
+                <p>まずは求人情報をチェックして、あなたに合う企業があるか確認してみましょう！</p>
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    📬 仮登録して求人票を受け取る
+                </button>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                <h3>✅ 仮登録完了！</h3>
+                <p>ありがとうございました！<br>
+                選択された分野の求人票を24時間以内にメールでお送りします。<br><br>
+                <strong>📧 メールが届かない場合</strong><br>
+                迷惑メールフォルダもご確認ください。<br>
+                お問い合わせ：miraigoto34@gmail.com</p>
+            </div>
+        </form>
     </div>
 
     <script>
-        let currentQuestion = 1;
-        let answers = {};
-        let diagnosticResult = {};
-        const totalQuestions = 10;
-
-        // EmailJS初期化
-        emailjs.init("aTvoZagCwtwRUj_ti");
-
-        // 診断データ保持用
-        function saveDiagnosticResult(type, description, companyMatches, score) {
-            diagnosticResult = {
-                type: type,
-                description: description.replace(/<[^>]*>/g, ''), // HTMLタグを除去
-                companyMatches: companyMatches,
-                score: score,
-                answers: answers
-            };
-        }
-
-        // PRアドバイス生成
-        function generatePRAdvice(answers) {
-            const presentationScore = answers[2] || 0;
-            const challengeScore = answers[9] || 0;
-            
-            if (presentationScore >= 3 && challengeScore >= 3) {
-                return "積極的なプレゼンテーションスタイルで、実績や体験を具体的なエピソードとして話すことをお勧めします。自信を持って堂々と話すことで、企業にあなたの魅力が伝わります。";
-            } else if (presentationScore >= 2) {
-                return "事前準備をしっかり行い、話す内容を整理しておくことで当日は落ち着いて話せます。具体的な体験談を交えながら、あなたらしさを表現してください。";
-            } else {
-                return "作品や制作物があれば積極的に活用し、視覚的にあなたの実力をアピールしてください。無理に大きな声で話す必要はなく、静かに誠実に想いを伝えることも十分魅力的です。";
-            }
-        }
-
-        // 状況の日本語変換
-        function getStatusLabel(status) {
-            const statusMap = {
-                'student': '2026年卒業予定の学生',
-                'second_graduate': '第二新卒（卒業後3年以内）',
-                'uij_turn': 'UIJターン希望者',
-                'job_change': '転職検討中',
-                'athlete': 'アスリート',
-                'other': 'その他'
-            };
-            return statusMap[status] || status;
-        }
-
-        // 相談方法の日本語変換
-        function getConsultMethodLabel(method) {
-            const methodMap = {
-                'online': 'オンライン相談',
-                'offline': '対面相談',
-                'email': 'メール相談',
-                'any': 'どちらでも可'
-            };
-            return methodMap[method] || '指定なし';
-        }
-
-        // メール送信機能
-        async function sendEmails(formData, diagnosticData) {
-            try {
-                // チェックボックスの処理
-                const companyTypeElements = document.querySelectorAll('input[name="companyTypes"]:checked');
-                const companyTypes = Array.from(companyTypeElements).map(cb => cb.nextElementSibling.textContent);
-
-                // 管理者向けメール
-                const adminEmailData = {
-                    name: formData.name,
-                    age: formData.age,
-                    address: formData.address,
-                    email: formData.email,
-                    phone: formData.phone || '未入力',
-                    status: getStatusLabel(formData.status),
-                    school: formData.school || '該当なし',
-                    diagnostic_type: diagnosticData.type,
-                    diagnostic_score: diagnosticData.score,
-                    company_types: companyTypes.join(', ') || '未選択',
-                    consult_method: getConsultMethodLabel(formData.consultMethod),
-                    self_pr: formData.selfPR || '未入力',
-                    answers_detail: JSON.stringify(diagnosticData.answers)
-                };
-
-                await emailjs.send(
-                    "service_965a3ls",
-                    "pitchmat_admin_notificat",
-                    adminEmailData
-                );
-
-                // 登録者向けメール
-                const userEmailData = {
-                    name: formData.name,
-                    age: formData.age,
-                    address: formData.address,
-                    email: formData.email,
-                    status: getStatusLabel(formData.status),
-                    consult_method: getConsultMethodLabel(formData.consultMethod),
-                    diagnostic_type: diagnosticData.type,
-                    diagnostic_description: diagnosticData.description,
-                    recommended_companies: diagnosticData.companyMatches,
-                    pr_advice: generatePRAdvice(diagnosticData.answers)
-                };
-
-                await emailjs.send(
-                    "service_965a3ls",
-                    "pitchmat_user_confirmati",
-                    userEmailData
-                );
-
-                return true;
-            } catch (error) {
-                console.error('メール送信エラー:', error);
-                return false;
-            }
-        }
-
-        // 質問変更
-        function changeQuestion(direction) {
-            const current = document.querySelector('.question.active');
-            const currentNum = parseInt(current.dataset.question);
-            
-            if (direction === 1 && currentNum < totalQuestions) {
-                if (answers[currentNum]) {
-                    current.classList.remove('active');
-                    currentQuestion = currentNum + 1;
-                    document.querySelector(`[data-question="${currentQuestion}"]`).classList.add('active');
-                    updateProgress();
-                    updateNavigation();
-                }
-            } else if (direction === -1 && currentNum > 1) {
-                current.classList.remove('active');
-                currentQuestion = currentNum - 1;
-                document.querySelector(`[data-question="${currentQuestion}"]`).classList.add('active');
-                updateProgress();
-                updateNavigation();
-            } else if (direction === 1 && currentNum === totalQuestions) {
-                if (answers[currentNum]) {
-                    showResult();
-                }
-            }
-        }
-
-        // プログレス更新
-        function updateProgress() {
-            const progress = (currentQuestion / totalQuestions) * 100;
-            document.getElementById('progressBar').style.width = progress + '%';
-            document.getElementById('progressText').textContent = `質問 ${currentQuestion} / ${totalQuestions}`;
-        }
-
-        // ナビゲーション更新
-        function updateNavigation() {
-            const prevBtn = document.getElementById('prevBtn');
-            const nextBtn = document.getElementById('nextBtn');
-            
-            prevBtn.style.display = currentQuestion > 1 ? 'block' : 'none';
-            nextBtn.disabled = !answers[currentQuestion];
-            
-            if (currentQuestion === totalQuestions) {
-                nextBtn.textContent = '結果を見る';
-            } else {
-                nextBtn.textContent = '次へ';
-            }
-        }
-
-        // 選択肢クリック処理
-        document.addEventListener('click', function(e) {
-            if (e.target.classList.contains('option')) {
-                const question = e.target.closest('.question');
-                const questionNum = parseInt(question.dataset.question);
-                
-                // 他の選択肢のselectedを解除
-                question.querySelectorAll('.option').forEach(opt => {
-                    opt.classList.remove('selected');
-                });
-                
-                // クリックした選択肢をselectedに
-                e.target.classList.add('selected');
-                
-                // 回答を保存
-                answers[questionNum] = parseInt(e.target.dataset.value);
-                
-                updateNavigation();
-            }
-            
-            // チェックボックス処理
-            if (e.target.closest('.checkbox-item')) {
-                const item = e.target.closest('.checkbox-item');
-                const checkbox = item.querySelector('input[type="checkbox"]');
-                
-                if (!checkbox.checked) {
-                    checkbox.checked = true;
+        // チェックボックスの視覚的フィードバック
+        document.querySelectorAll('.checkbox-item input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const item = this.closest('.checkbox-item');
+                if (this.checked) {
                     item.classList.add('selected');
                 } else {
-                    checkbox.checked = false;
                     item.classList.remove('selected');
                 }
+            });
+        });
+
+        // 「すべて興味がある」のチェック処理
+        document.getElementById('all_interested').addEventListener('change', function() {
+            const allCheckboxes = document.querySelectorAll('input[name="interests"]');
+            if (this.checked) {
+                allCheckboxes.forEach(cb => {
+                    if (cb !== this) {
+                        cb.checked = false;
+                        cb.closest('.checkbox-item').classList.remove('selected');
+                    }
+                });
             }
         });
 
-        // 結果表示
-        function showResult() {
-            // 質問部分を非表示
-            document.querySelector('.test-container .progress').style.display = 'none';
-            document.querySelector('.progress-text').style.display = 'none';
-            document.querySelectorAll('.question').forEach(q => q.style.display = 'none');
-            document.querySelector('.navigation').style.display = 'none';
+        // 他のチェックボックスがチェックされたら「すべて興味がある」を解除
+        document.querySelectorAll('input[name="interests"]:not(#all_interested)').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    document.getElementById('all_interested').checked = false;
+                    document.getElementById('all_interested').closest('.checkbox-item').classList.remove('selected');
+                }
+            });
+        });
+
+        // フォームバリデーション
+        function validateForm() {
+            const requiredFields = ['name', 'email', 'status'];
+            let isValid = true;
             
-            // スコア計算（重み付け）
-            let score = 0;
-            let maxScore = 0;
-            
-            // Q2（プレゼン力）：×3
-            score += (answers[2] || 0) * 3;
-            maxScore += 4 * 3;
-            
-            // Q4（強み認識）：×2
-            score += (answers[4] || 0) * 2;
-            maxScore += 4 * 2;
-            
-            // Q7（PR方法）：×2
-            score += (answers[7] || 0) * 2;
-            maxScore += 4 * 2;
-            
-            // Q8（福山への関心）：×2
-            score += (answers[8] || 0) * 2;
-            maxScore += 4 * 2;
-            
-            // Q9（挑戦意欲）：×2
-            score += (answers[9] || 0) * 2;
-            maxScore += 4 * 2;
-            
-            // その他の質問：×1
-            [1, 3, 5, 6, 10].forEach(q => {
-                score += (answers[q] || 0) * 1;
-                maxScore += 4 * 1;
+            // 必須フィールドのチェック
+            requiredFields.forEach(fieldName => {
+                const field = document.getElementById(fieldName);
+                const errorDiv = field.parentElement.querySelector('.validation-error');
+                
+                if (!field.value.trim()) {
+                    field.parentElement.classList.add('error');
+                    errorDiv.style.display = 'block';
+                    isValid = false;
+                } else {
+                    field.parentElement.classList.remove('error');
+                    errorDiv.style.display = 'none';
+                }
             });
             
-            const percentage = Math.round((score / maxScore) * 100);
-            
-            let resultType, resultDescription, companyMatches;
-            
-            if (percentage >= 75) {
-                resultType = "アクティブピッチャータイプ";
-                resultDescription = `
-                    <p><strong>あなたは自分をアピールする力に長けています！</strong></p>
-                    <p>積極性と表現力を兼ね備えたあなたは、ピッチマッチで大きな成果を期待できるタイプです。多様な企業があなたの魅力に注目するでしょう。自信を持ってプレゼンテーションに臨んでください。</p>
-                    <p><strong>推奨PR方法：</strong> プレゼンテーションを使った堂々としたアピール、実績や経験を具体的に紹介</p>
-                `;
-                companyMatches = "A社、D社、G社との相性が特に良好です。";
-            } else if (percentage >= 50) {
-                resultType = "バランス型ピッチャータイプ";
-                resultDescription = `
-                    <p><strong>あなたの個性と企業のマッチングが期待できます！</strong></p>
-                    <p>着実な準備と自分らしい表現で、企業に好印象を与えることができるタイプです。事前準備をしっかり行うことで、当日は自然体で臨めるでしょう。</p>
-                    <p><strong>推奨PR方法：</strong> 事前準備したプレゼンテーション、具体的な体験談や想いを語る</p>
-                `;
-                companyMatches = "B社、F社、H社との相性が良好です。";
-            } else {
-                resultType = "じっくり型ピッチャータイプ";
-                resultDescription = `
-                    <p><strong>あなたの魅力は丁寧な準備で輝きます！</strong></p>
-                    <p>控えめながらも確実な強みを持つあなたには、ピッチマッチの温かい環境が最適です。プレゼンが苦手でも、作品展示や静かに語る方法で十分アピールできます。</p>
-                    <p><strong>推奨PR方法：</strong> 作品や制作物での実力アピール、静かに想いを語るスタイル</p>
-                `;
-                companyMatches = "B社、C社、E社との相性が良好です。";
+            // メールアドレスの形式チェック
+            const email = document.getElementById('email');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email.value && !emailPattern.test(email.value)) {
+                email.parentElement.classList.add('error');
+                email.parentElement.querySelector('.validation-error').textContent = '正しいメールアドレスを入力してください。';
+                email.parentElement.querySelector('.validation-error').style.display = 'block';
+                isValid = false;
             }
             
-            // 診断結果を保存
-            saveDiagnosticResult(resultType, resultDescription, companyMatches, percentage);
+            // 興味のある分野のチェック
+            const interests = document.querySelectorAll('input[name="interests"]:checked');
+            const interestsContainer = document.querySelector('.checkbox-group').parentElement;
+            const interestsError = interestsContainer.querySelector('.validation-error');
             
-            document.getElementById('resultType').textContent = resultType;
-            document.getElementById('resultDescription').innerHTML = resultDescription;
-            document.getElementById('companyMatches').innerHTML = `<h4>おすすめ企業タイプ</h4><p>${companyMatches}</p>`;
+            if (interests.length === 0) {
+                interestsError.style.display = 'block';
+                isValid = false;
+            } else {
+                interestsError.style.display = 'none';
+            }
             
-            document.getElementById('result').classList.add('show');
-            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+            return isValid;
         }
 
-        // 学校名フィールドの表示/非表示
-        document.getElementById('status').addEventListener('change', function() {
-            const schoolGroup = document.getElementById('schoolGroup');
-            const schoolInput = document.getElementById('school');
-            
-            if (this.value === 'student') {
-                schoolGroup.style.display = 'block';
-                schoolInput.required = true;
-            } else {
-                schoolGroup.style.display = 'none';
-                schoolInput.required = false;
-                schoolInput.value = '';
-            }
-        });
-
         // フォーム送信処理
-        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+        document.getElementById('preRegistrationForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
-            const submitButton = this.querySelector('button[type="submit"]');
-            submitButton.disabled = true;
-            submitButton.textContent = '送信中...';
-            
-            try {
-                // フォームデータ収集
-                const formData = new FormData(this);
-                const data = Object.fromEntries(formData);
-                
-                // メール送信
-                const emailSent = await sendEmails(data, diagnosticResult);
-                
-                if (emailSent) {
-                    alert('仮登録が完了しました！診断結果レポートと個別アドバイスをメールでお送りします。9月末に本登録のフォームをお送りしますので、企業の詳細を見てピッチマッチ2025に参加エントリー登録をお願いします。');
-                    this.reset();
-                    // 選択されたチェックボックスをリセット
-                    document.querySelectorAll('.checkbox-item.selected').forEach(item => {
-                        item.classList.remove('selected');
-                    });
-                } else {
-                    throw new Error('メール送信に失敗しました');
-                }
-                
-            } catch (error) {
-                console.error('送信エラー:', error);
-                alert('送信に失敗しました。お手数ですが、もう一度お試しください。エラーが続く場合は、直接お問い合わせください。');
-            } finally {
-                submitButton.disabled = false;
-                submitButton.textContent = '診断結果をもとにピッチマッチ仮登録する';
+            if (!validateForm()) {
+                alert('入力内容に不備があります。赤色で表示されている項目をご確認ください。');
+                return;
             }
+            
+            // 送信処理をシミュレート
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '送信中...';
+            
+            // 選択された興味分野を取得
+            const selectedInterests = Array.from(document.querySelectorAll('input[name="interests"]:checked'))
+                .map(cb => cb.value);
+            
+            setTimeout(() => {
+                document.getElementById('preRegistrationForm').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // 実際の実装では、ここでサーバーにデータを送信
+                console.log('仮登録データ:', {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    status: document.getElementById('status').value,
+                    interests: selectedInterests,
+                    motivation: document.getElementById('motivation').value
+                });
+                
+                // ページトップにスクロール
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 2000);
         });
 
-        // 初期化
-        updateProgress();
-        updateNavigation();
+        // リアルタイムバリデーション
+        const inputs = document.querySelectorAll('input[required], select[required]');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                const errorDiv = this.parentElement.querySelector('.validation-error');
+                if (!this.value.trim()) {
+                    this.parentElement.classList.add('error');
+                    errorDiv.style.display = 'block';
+                } else {
+                    this.parentElement.classList.remove('error');
+                    errorDiv.style.display = 'none';
+                }
+            });
+        });
     </script>
 </body>
 </html>
